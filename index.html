@@ -1,22 +1,94 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Randomizador</title>
-</head>
-<body>
-    <img src="assets/logo.png" alt="logo">
-    <p>Sortear um número</p>
+    <meta name="description" content="DevSorteio — sorteie um número aleatório entre dois valores.">
+    <meta name="theme-color" content="#0a0a0a">
 
-    <div class="input-num">
-        <input class="input-min" type="number" placeholder="entre">
-        <input class="input-max" type="number" placeholder="e">
-    </div>
-    
-    <button onclick="generateNumber()">Sortear</button>
-    <p class="resultado"></p>
+    <title>DevSorteio</title>
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main class="card">
+        <div class="mesa" aria-hidden="true">
+            <div class="salto">
+                <div class="dado">
+                    <div class="face face-1">
+                        <span class="ponto ponto-centro"></span>
+                    </div>
+
+                    <div class="face face-2">
+                        <span class="ponto ponto-topo-esquerda"></span>
+                        <span class="ponto ponto-base-direita"></span>
+                    </div>
+
+                    <div class="face face-3">
+                        <span class="ponto ponto-topo-esquerda"></span>
+                        <span class="ponto ponto-centro"></span>
+                        <span class="ponto ponto-base-direita"></span>
+                    </div>
+
+                    <div class="face face-4">
+                        <span class="ponto ponto-topo-esquerda"></span>
+                        <span class="ponto ponto-topo-direita"></span>
+                        <span class="ponto ponto-base-esquerda"></span>
+                        <span class="ponto ponto-base-direita"></span>
+                    </div>
+
+                    <div class="face face-5">
+                        <span class="ponto ponto-topo-esquerda"></span>
+                        <span class="ponto ponto-topo-direita"></span>
+                        <span class="ponto ponto-centro"></span>
+                        <span class="ponto ponto-base-esquerda"></span>
+                        <span class="ponto ponto-base-direita"></span>
+                    </div>
+
+                    <div class="face face-6">
+                        <span class="ponto ponto-topo-esquerda"></span>
+                        <span class="ponto ponto-topo-direita"></span>
+                        <span class="ponto ponto-meio-esquerda"></span>
+                        <span class="ponto ponto-meio-direita"></span>
+                        <span class="ponto ponto-base-esquerda"></span>
+                        <span class="ponto ponto-base-direita"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sombra"></div>
+        </div>
+
+        <h1 class="marca">Dev<span>Sorteio</span></h1>
+        <p class="subtitulo">Sortear um número</p>
+
+        <form class="formulario" novalidate>
+            <div class="campos">
+                <div class="campo">
+                    <label for="min">Mínimo</label>
+                    <input id="min" type="number" inputmode="numeric" placeholder="1" required>
+                </div>
+
+                <div class="campo">
+                    <label for="max">Máximo</label>
+                    <input id="max" type="number" inputmode="numeric" placeholder="100" required>
+                </div>
+            </div>
+
+            <button type="submit" class="botao">Sortear</button>
+        </form>
+
+        <p class="resultado" aria-live="polite"></p>
+    </main>
 </body>
-<script src="script.js"></script>
+
 </html>
